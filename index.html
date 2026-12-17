@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đề cương ôn tập Kiểm tra học kì 1 – GDKTPL 11</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #1e5fa8;
+    --primary-soft: #e8f0fb;
+    --ok: #15803d;
+    --ok-soft: #e7f6ec;
+    --bad: #b91c1c;
+    --bad-soft: #fde8e8;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15,23,42,.08);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #7db4ef;
+      --primary-soft: #1e3a5f;
+      --ok: #4ade80;
+      --ok-soft: #14392a;
+      --bad: #f87171;
+      --bad-soft: #442020;
+      --border: #334155;
+      --shadow: none;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+    --primary: #7db4ef; --primary-soft: #1e3a5f; --ok: #4ade80; --ok-soft: #14392a;
+    --bad: #f87171; --bad-soft: #442020; --border: #334155; --shadow: none; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 120px; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--primary); color: #fff;
+    padding: 14px 16px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    box-shadow: var(--shadow);
+  }
+  header.top h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+  header.top p { margin: 2px 0 0; font-size: .85rem; opacity: .9; }
+  nav.tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  }
+  nav.tabs a {
+    color: #fff; text-decoration: none; font-size: .85rem;
+    background: rgba(255,255,255,.18); padding: 6px 10px; border-radius: 999px;
+  }
+  nav.tabs a:hover { background: rgba(255,255,255,.3); }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  section.part { margin-bottom: 28px; }
+  h2.part-title {
+    font-size: 1.2rem; margin: 24px 0 10px; color: var(--primary);
+    border-bottom: 2px solid var(--primary); padding-bottom: 6px;
+  }
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px;
+  }
+  button.btn {
+    font: inherit; font-size: .9rem; cursor: pointer;
+    background: var(--surface); color: var(--primary);
+    border: 1px solid var(--primary); border-radius: 8px; padding: 8px 14px;
+  }
+  button.btn.solid { background: var(--primary); color: #fff; }
+  button.btn:hover { opacity: .9; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card .qtitle { font-weight: 600; margin: 0 0 8px; }
+  .passage {
+    background: var(--primary-soft); border-left: 4px solid var(--primary);
+    padding: 10px 12px; border-radius: 6px; margin: 8px 0 12px; font-size: .95rem;
+  }
+  ul.opts { list-style: none; padding: 0; margin: 0; }
+  ul.opts li {
+    padding: 7px 10px; border-radius: 8px; margin: 4px 0;
+    border: 1px solid var(--border);
+  }
+  ul.opts li .L { font-weight: 700; margin-right: 6px; color: var(--primary); }
+  ul.opts li.correct { background: var(--ok-soft); border-color: var(--ok); }
+  ul.opts li.correct .L { color: var(--ok); }
+  .ans-btn {
+    margin-top: 8px; font: inherit; font-size: .85rem; cursor: pointer;
+    background: none; border: none; color: var(--primary); padding: 4px 0; text-decoration: underline;
+  }
+  .ans-line { margin-top: 6px; font-size: .9rem; color: var(--ok); font-weight: 600; }
+  .stmt { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .stmt:last-child { border-bottom: none; }
+  .stmt .tag {
+    flex: 0 0 auto; font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    border: 1px solid var(--border); color: var(--muted); min-width: 58px; text-align: center;
+  }
+  .stmt .tag.dung { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+  .stmt .tag.sai { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+  .hidden { display: none !important; }
+  .answer-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: var(--ok-soft); font-size: .95rem;
+  }
+  .answer-box h4 { margin: 4px 0 6px; font-size: .95rem; }
+  .answer-box ul { margin: 4px 0 0 18px; padding: 0; }
+  .answer-box li { margin: 4px 0; }
+  .note {
+    font-size: .85rem; color: var(--muted); margin-top: 16px;
+  }
+  .tab-count { font-size: .85rem; color: var(--muted); margin: 0 0 8px; }
+  .pdf-hint { font-size: .85rem; color: var(--muted); }
+  @media print {
+    header.top, .toolbar, nav.tabs, .ans-btn { display: none !important; }
+    .hidden-print-ans { display: block !important; }
+    body { background: #fff; color: #000; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    main { padding: 12px; }
+  }
+  ul.opts li { cursor: pointer; }
+  ul.opts li:hover { background: var(--primary-soft); }
+  ul.opts li.wrong { background: var(--bad-soft); border-color: var(--bad); }
+  ul.opts li.correct { background: var(--ok-soft); border-color: var(--ok); }
+  .stmt { flex-wrap: wrap; }
+  .stmt .lab { font-weight: 700; min-width: 24px; color: var(--primary); }
+  .stmt .txt { flex: 1 1 280px; }
+  .choices { display: flex; gap: 6px; }
+  button.ch {
+    font: inherit; font-size: .85rem; cursor: pointer; padding: 4px 12px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 6px;
+  }
+  button.ch.sel { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stmt .res { width: 100%; font-size: .85rem; font-weight: 600; padding-left: 32px; }
+  .stmt .res:empty { display: none; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Đề cương ôn tập Kiểm tra học kì 1 – Giáo dục kinh tế và pháp luật 11</h1>
+  <p>Gồm 3 phần: trắc nghiệm nhiều lựa chọn, Đúng/Sai và tự luận</p>
+  <nav class="tabs">
+    <a href="#p1">Phần I – Trắc nghiệm</a>
+    <a href="#p2">Phần II – Đúng/Sai</a>
+    <a href="#p3">Phần III – Tự luận</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <button class="btn solid" id="showAll">Hiện tất cả đáp án</button>
+    <button class="btn" id="hideAll">Ẩn tất cả đáp án</button>
+    <button class="btn" id="toggleTheme">Đổi giao diện sáng/tối</button>
+    <button class="btn" onclick="window.print()">In đề cương</button>
+  </div>
+
+  <!-- PHẦN I -->
+  <section class="part" id="p1">
+    <h2 class="part-title">Phần I. Trắc nghiệm nhiều lựa chọn (51 câu)</h2>
+    <p class="tab-count">Chọn đáp án rồi bấm “Xem đáp án”, hoặc dùng nút “Hiện tất cả đáp án” ở trên.</p>
+    <div id="part1"></div>
+  </section>
+
+  <!-- PHẦN II -->
+  <section class="part" id="p2">
+    <h2 class="part-title">Phần II. Trắc nghiệm Đúng/Sai (3 câu, mỗi câu 4 ý)</h2>
+    <p class="tab-count">Đọc đoạn thông tin, xác định từng ý là Đúng hay Sai.</p>
+    <div id="part2"></div>
+  </section>
+
+  <!-- PHẦN III -->
+  <section class="part" id="p3">
+    <h2 class="part-title">Phần III. Tự luận</h2>
+    <p class="tab-count">Tự trả lời trước, sau đó bấm “Xem gợi ý trả lời” để đối chiếu.</p>
+
+    <div class="card">
+      <p class="qtitle">Câu 1. Vào dịp gần Tết Nguyên đán, nhu cầu mua giỏ quà đặc sản tại Đồng Nai tăng cao. Cơ sở kinh doanh X đã nhập một lượng lớn bánh kẹo hết hạn sử dụng từ nơi khác về, tẩy xoá ngày sản xuất, dán nhãn mác giả của các thương hiệu uy tín rồi đóng thành giỏ quà đẹp mắt bán cho người tiêu dùng với giá cao.</p>
+      <p><strong>a)</strong> Em hãy nhận xét, phê phán hành vi của cơ sở kinh doanh X dưới góc độ đạo đức kinh doanh.</p>
+      <button class="ans-btn" data-target="a1">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="a1">
+        <p>Hành vi của cơ sở X vi phạm nghiêm trọng đạo đức kinh doanh và cả pháp luật.</p>
+        <ul>
+          <li><strong>Vi phạm tính trung thực:</strong> tẩy xoá ngày sản xuất, dán nhãn mác giả để lừa dối khách hàng.</li>
+          <li><strong>Thiếu trách nhiệm với xã hội và khách hàng:</strong> bán bánh kẹo hết hạn gây nguy hại trực tiếp đến sức khoẻ người tiêu dùng.</li>
+          <li><strong>Không gắn kết lợi ích doanh nghiệp với lợi ích khách hàng:</strong> chỉ chạy theo lợi nhuận trước mắt, ảnh hưởng xấu đến uy tín các thương hiệu chân chính và môi trường kinh doanh lành mạnh.</li>
+        </ul>
+      </div>
+
+      <p><strong>b)</strong> Nếu là người tiêu dùng hoặc người phát hiện ra sự việc trên, em sẽ đề xuất cách ứng xử như thế nào cho phù hợp?</p>
+      <button class="ans-btn" data-target="b1">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="b1">
+        <ul>
+          <li><strong>Nếu là người tiêu dùng:</strong> tuyệt đối không mua; kiểm tra kỹ nhãn mác, hạn sử dụng, nguồn gốc khi mua sắm; cảnh báo người thân, bạn bè tránh mua hàng của cơ sở X.</li>
+          <li><strong>Nếu là người phát hiện sự việc:</strong> thu thập bằng chứng (nếu an toàn) và kịp thời báo cho cơ quan chức năng có thẩm quyền (Công an, Quản lý thị trường, Ban an toàn thực phẩm địa phương) để kiểm tra, xử lý theo pháp luật.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="qtitle">Câu 2. Xưởng sản xuất đồ gỗ nội thất T tại Đồng Nai nhận được nhiều đơn đặt hàng. Để giảm chi phí và tăng lợi nhuận nhanh chóng, chủ xưởng T đã sử dụng loại sơn công nghiệp rẻ tiền chứa chất độc hại vượt mức cho phép, đồng thời lén xả trực tiếp nước thải pha hoá chất ra con suối gần khu dân cư vào ban đêm gây ô nhiễm nặng.</p>
+      <p><strong>a)</strong> Em hãy phân tích, phê phán việc làm của chủ xưởng T dưới góc độ đạo đức kinh doanh.</p>
+      <button class="ans-btn" data-target="a2">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="a2">
+        <p>Việc làm của chủ xưởng T là thiếu đạo đức kinh doanh nghiêm trọng, đáng bị lên án.</p>
+        <ul>
+          <li><strong>Vi phạm trách nhiệm với thiên nhiên và môi trường:</strong> lén xả nước thải độc hại làm ô nhiễm nguồn nước, ảnh hưởng đời sống người dân.</li>
+          <li><strong>Không tôn trọng con người và khách hàng:</strong> dùng sơn chứa chất độc vượt mức gây nguy hiểm cho công nhân và người sử dụng sản phẩm.</li>
+          <li><strong>Đặt lợi ích cá nhân trên lợi ích xã hội:</strong> bất chấp pháp luật và sự phát triển bền vững của cộng đồng chỉ để giảm chi phí.</li>
+        </ul>
+      </div>
+
+      <p><strong>b)</strong> Nếu là người dân sinh sống gần xưởng T hoặc là người đứng đầu xưởng T, em đề xuất cách ứng xử và giải pháp khắc phục nào?</p>
+      <button class="ans-btn" data-target="b2">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="b2">
+        <ul>
+          <li><strong>Nếu là người dân:</strong> phản ánh, kiến nghị với chính quyền địa phương hoặc cơ quan tài nguyên và môi trường để kiểm tra, xử lý; tuyên truyền để cộng đồng cùng giám sát, bảo vệ môi trường.</li>
+          <li><strong>Nếu là người đứng đầu xưởng:</strong> dừng ngay việc xả thải trái phép và sử dụng sơn độc hại; đầu tư hệ thống xử lý nước thải đạt chuẩn; chuyển sang nguyên liệu, sơn an toàn đạt tiêu chuẩn; công khai xin lỗi, bồi thường và khắc phục hậu quả môi trường.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="qtitle">Câu 3. Chị M mở shop bán mỹ phẩm trực tuyến tại Đồng Nai. Để nhanh chóng bán hết lô hàng kem dưỡng da trôi nổi không rõ nguồn gốc, chị M đã thuê người viết hàng trăm bình luận khen ngợi giả mạo, đồng thời cắt ghép hình ảnh khách hàng có làn da đẹp để quảng cáo sai sự thật rằng sản phẩm có tác dụng “trắng da cấp tốc sau 3 ngày, an toàn tuyệt đối”.</p>
+      <p><strong>a)</strong> Em hãy đánh giá, phê phán hành vi kinh doanh của chị M dưới góc độ đạo đức kinh doanh.</p>
+      <button class="ans-btn" data-target="a3">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="a3">
+        <p>Hành vi của chị M vi phạm nghiêm trọng các chuẩn mực đạo đức kinh doanh.</p>
+        <ul>
+          <li><strong>Thiếu trung thực, gian dối:</strong> thuê viết bình luận giả, cắt ghép hình ảnh, quảng cáo sai công dụng để lừa khách hàng.</li>
+          <li><strong>Thiếu trách nhiệm với sức khoẻ người tiêu dùng:</strong> mỹ phẩm trôi nổi, không rõ nguồn gốc có thể gây kích ứng, tổn thương da.</li>
+          <li><strong>Làm mất niềm tin trên thị trường:</strong> ảnh hưởng uy tín của shop và lòng tin đối với bán hàng trực tuyến nói chung.</li>
+        </ul>
+      </div>
+
+      <p><strong>b)</strong> Nếu là người tiêu dùng đang định mua hàng của shop chị M hoặc là bạn thân của chị M, em sẽ ứng xử và góp ý như thế nào?</p>
+      <button class="ans-btn" data-target="b3">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="b3">
+        <ul>
+          <li><strong>Nếu là người tiêu dùng:</strong> tìm hiểu kỹ nguồn gốc, thành phần, giấy phép lưu hành và đánh giá thực tế; không mua sản phẩm trôi nổi hay quảng cáo “thần thánh hoá” thiếu căn cứ.</li>
+          <li><strong>Nếu là bạn thân:</strong> thẳng thắn khuyên chị dừng bán hàng không rõ nguồn gốc và quảng cáo gian dối; giải thích tác hại sức khoẻ, rủi ro pháp lý và mất uy tín lâu dài; khuyên chuyển sang kinh doanh hàng chính hãng, minh bạch.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="qtitle">Câu 4. Hiện nay, nhiều bạn trẻ có thói quen “săn sale” trên các sàn thương mại điện tử theo trào lưu, đặt mua rất nhiều quần áo, đồ dùng giá rẻ nhưng ít khi sử dụng, dẫn đến lãng phí tiền bạc và phát sinh lượng lớn rác thải bao bì nhựa, túi ni-lông ra môi trường.</p>
+      <p><strong>a)</strong> Em hãy nhận xét về thói quen tiêu dùng trên dưới góc độ văn hoá tiêu dùng.</p>
+      <button class="ans-btn" data-target="a4">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="a4">
+        <p>Đây là thói quen tiêu dùng thiếu văn hoá, chưa hợp lý và không bền vững.</p>
+        <ul>
+          <li>Mua sắm theo cảm tính, chạy theo trào lưu thay vì xuất phát từ nhu cầu thực tế, gây lãng phí tiền bạc và tài nguyên.</li>
+          <li>Đặt quá nhiều đơn hàng giá rẻ, ít sử dụng tạo ra lượng lớn rác thải nhựa, bao bì, túi ni-lông, gây áp lực lên môi trường và đi ngược xu hướng tiêu dùng xanh, có trách nhiệm.</li>
+        </ul>
+      </div>
+
+      <p><strong>b)</strong> Hãy đề xuất ít nhất 04 biện pháp cụ thể giúp học sinh xây dựng thói quen tiêu dùng thông minh, có văn hoá và thân thiện với môi trường.</p>
+      <button class="ans-btn" data-target="b4">Xem gợi ý trả lời</button>
+      <div class="answer-box hidden" id="b4">
+        <ul>
+          <li><strong>Thứ nhất:</strong> lập kế hoạch chi tiêu trước khi mua sắm, xác định rõ nhu cầu và mức tiền có thể chi.</li>
+          <li><strong>Thứ hai:</strong> phân biệt nhu cầu thiết yếu và không cần thiết; ưu tiên sản phẩm phục vụ học tập, sức khoẻ và sinh hoạt hằng ngày.</li>
+          <li><strong>Thứ ba:</strong> so sánh giá cả và chất lượng giữa các cửa hàng trước khi mua; không mua chỉ vì khuyến mãi hay cảm xúc; tiết kiệm một phần thu nhập để phòng khi cần.</li>
+          <li><strong>Thứ tư:</strong> hạn chế mua sắm theo xu hướng, tránh lãng phí và bảo vệ môi trường (mang túi vải, hạn chế đồ nhựa dùng một lần).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Gợi ý: Để ôn hiệu quả, nên tự làm Phần I và II trước, sau đó đối chiếu đáp án và đọc lại các kiến thức trọng tâm về cạnh tranh, cung – cầu, lạm phát, thất nghiệp, thị trường lao động, ý tưởng kinh doanh, đạo đức kinh doanh và văn hoá tiêu dùng.</p>
+</main>
+
+<script>
+const LETTERS = ["A","B","C","D"];
+
+const PART1 = [
+{q:"Trong nền kinh tế thị trường, sự ganh đua giữa các chủ thể kinh tế nhằm có được những ưu thế trong sản xuất, tiêu thụ hàng hoá, qua đó thu được lợi ích tối đa gọi là",o:["lạm phát.","cạnh tranh.","thất nghiệp.","tiêu dùng."],a:"B"},
+{q:"Một trong những nguyên nhân cơ bản dẫn đến cạnh tranh trong nền kinh tế thị trường là do",o:["sự tồn tại của nhiều chủ sở hữu với tư cách là các đơn vị kinh tế độc lập.","mọi doanh nghiệp đều có điều kiện sản xuất và trình độ công nghệ giống hệt nhau.","người tiêu dùng chỉ có một nhu cầu duy nhất về hàng hoá, dịch vụ.","Nhà nước cấm các doanh nghiệp tự do tham gia thị trường."],a:"A"},
+{q:"Trong nền kinh tế thị trường, mục đích cuối cùng của cạnh tranh giữa các chủ thể sản xuất kinh doanh là",o:["giành lấy lợi ích tối đa cho mình.","chia đều lợi nhuận cho tất cả các đối thủ.","xoá bỏ hoàn toàn nhu cầu của người tiêu dùng.","làm ngừng trệ quá trình lưu thông hàng hoá."],a:"A"},
+{q:"Nội dung nào sau đây thể hiện vai trò tích cực của cạnh tranh trong nền kinh tế thị trường?",o:["Thúc đẩy các doanh nghiệp đổi mới công nghệ, nâng cao chất lượng và hạ giá thành sản phẩm.","Khuyến khích doanh nghiệp tung tin đồn thất thiệt để hạ uy tín đối thủ.","Làm suy giảm động lực sáng tạo và thu hẹp quy mô sản xuất xã hội.","Khiến người tiêu dùng có ít lựa chọn hơn khi mua sắm hàng hoá."],a:"A"},
+{q:"Hành vi nào sau đây là biểu hiện của cạnh tranh không lành mạnh cần bị phê phán?",o:["Cải tiến mẫu mã sản phẩm và nâng cao chất lượng dịch vụ chăm sóc khách hàng.","Áp dụng công nghệ mới giúp giảm chi phí sản xuất và giảm giá bán hợp lý.","Tung tin sai sự thật về chất lượng sản phẩm của đối thủ nhằm lôi kéo khách hàng.","Tổ chức chương trình khuyến mãi minh bạch theo đúng quy định pháp luật."],a:"C"},
+{q:"Khối lượng hàng hoá, dịch vụ hiện có trên thị trường và chuẩn bị đưa ra thị trường trong một thời kì nhất định, tương ứng với mức giá cả, khả năng sản xuất và chi phí sản xuất xác định được gọi là",o:["cung.","cầu.","giá trị.","lợi nhuận."],a:"A"},
+{q:"Lượng hàng hoá, dịch vụ mà người tiêu dùng sẵn sàng mua với một mức giá nhất định trong khoảng thời gian xác định được gọi là",o:["cung.","cầu.","vốn.","thuế."],a:"B"},
+{q:"Nhân tố nào sau đây không trực tiếp làm thay đổi cầu hàng hoá trên thị trường?",o:["Thu nhập của người tiêu dùng.","Thị hiếu, sở thích của người tiêu dùng.","Giá cả của hàng hoá liên quan.","Số lượng công nhân nghỉ việc tại nhà máy sản xuất."],a:"D"},
+{q:"Trong nền kinh tế thị trường, khi lượng cầu hàng hoá lớn hơn lượng cung hàng hoá (cung < cầu) thì giá cả thị trường thường biến động theo xu hướng nào sau đây?",o:["Giá cả thị trường có xu hướng tăng lên.","Giá cả thị trường có xu hướng giảm mạnh.","Giá cả thị trường luôn cố định không đổi.","Hàng hoá bị ứ đọng không thể tiêu thụ được."],a:"A"},
+{q:"Sự tăng mức giá chung các hàng hoá, dịch vụ của nền kinh tế (thường tính bằng chỉ số giá tiêu dùng CPI) một cách liên tục trong một thời gian nhất định được gọi là",o:["cung – cầu.","cạnh tranh.","lạm phát.","tăng trưởng."],a:"C"},
+{q:"Loại hình lạm phát mà mức độ tăng giá cả ở mức một con số hằng năm (dưới 10%), nền kinh tế vẫn hoạt động bình thường là",o:["lạm phát phi mã.","siêu lạm phát.","lạm phát vừa phải.","lạm phát cơ cấu."],a:"C"},
+{q:"Khi nền kinh tế có mức độ tăng giá hằng năm ở mức hai đến ba con số (từ 10% đến dưới 1000%) làm đồng tiền mất giá nhanh chóng, đó là",o:["lạm phát vừa phải.","lạm phát phi mã.","giảm phát.","ổn định giá cả."],a:"B"},
+{q:"Nguyên nhân nào sau đây dẫn đến lạm phát do chi phí đẩy trong nền kinh tế?",o:["Giá nguyên vật liệu, xăng dầu và tiền lương đầu vào tăng cao làm tăng giá thành sản phẩm.","Doanh nghiệp ứng dụng công nghệ mới giúp giảm mạnh chi phí sản xuất.","Năng suất lao động xã hội tăng nhanh vượt xa tốc độ tăng nhu cầu tiêu dùng.","Nguồn cung hàng hoá dồi dào làm giá cả trên thị trường giảm xuống."],a:"A"},
+{q:"Khi xảy ra lạm phát ở mức độ cao, đời sống của người lao động có thu nhập cố định chịu ảnh hưởng trực tiếp nào sau đây?",o:["Sức mua của đồng tiền giảm, thu nhập thực tế giảm khiến đời sống gặp nhiều khó khăn.","Giá trị đồng tiền tăng mạnh giúp người lao động mua được nhiều hàng hoá hơn.","Thu nhập thực tế tăng lên do giá cả hàng hoá thiết yếu giảm xuống.","Không chịu bất kỳ tác động nào đến chi tiêu sinh hoạt hằng ngày."],a:"A"},
+{q:"Tình trạng người lao động mong muốn có việc làm nhưng chưa tìm được việc làm được gọi là",o:["thiếu việc làm.","thất nghiệp.","suy thoái.","khủng hoảng."],a:"B"},
+{q:"Loại hình thất nghiệp gắn liền với sự biến động cơ cấu kinh tế và sự thay đổi công nghệ dẫn đến người lao động không đáp ứng được yêu cầu kỹ năng mới là",o:["thất nghiệp tạm thời.","thất nghiệp cơ cấu.","thất nghiệp tự nguyện.","thất nghiệp mùa vụ."],a:"B"},
+{q:"Loại hình thất nghiệp phát sinh do sự dịch chuyển không ngừng của người lao động giữa các vùng, các loại công việc hoặc các giai đoạn khác nhau trong cuộc sống (như sinh viên mới ra trường đang tìm việc) gọi là",o:["thất nghiệp tạm thời.","thất nghiệp chu kì.","thất nghiệp tự nguyện.","thất nghiệp cơ cấu."],a:"A"},
+{q:"Loại hình thất nghiệp phát sinh khi nền kinh tế rơi vào giai đoạn suy thoái, khủng hoảng làm tổng cầu giảm mạnh và nhiều doanh nghiệp phải thu hẹp sản xuất, cắt giảm nhân sự là",o:["thất nghiệp tạm thời.","thất nghiệp tự nguyện.","thất nghiệp chu kì.","thất nghiệp cơ cấu."],a:"C"},
+{q:"Hoạt động có mục đích, có ý thức của con người nhằm tạo ra các sản phẩm phục vụ cho các nhu cầu của đời sống xã hội được gọi là",o:["việc làm.","lao động.","tiêu dùng.","phân phối."],a:"B"},
+{q:"Hoạt động lao động tạo ra thu nhập mà pháp luật không cấm được gọi là",o:["tiêu dùng.","việc làm.","đầu tư.","tiết kiệm."],a:"B"},
+{q:"Nơi thực hiện quan hệ thoả thuận giữa người sử dụng lao động và người lao động về tiền lương, điều kiện làm việc trên cơ sở hợp đồng lao động là",o:["thị trường hàng hoá.","thị trường tài chính.","thị trường bất động sản.","thị trường lao động."],a:"D"},
+{q:"Các yếu tố cơ bản cấu thành thị trường lao động bao gồm",o:["cung lao động, cầu lao động và giá cả sức lao động.","lạm phát, thất nghiệp và tăng trưởng kinh tế.","sản xuất, phân phối và tiêu dùng hàng hoá.","thuế trực thu, thuế gián thu và ngân sách nhà nước."],a:"A"},
+{q:"Nhận định nào sau đây phản ánh đúng mối quan hệ giữa thị trường lao động và thị trường việc làm?",o:["Thị trường lao động và thị trường việc làm hoàn toàn độc lập, không tác động lẫn nhau.","Thị trường việc làm quyết định tiền lương mà không phụ thuộc vào lực lượng lao động.","Khi khả năng cung ứng lao động lớn hơn nhu cầu việc làm thì dễ phát sinh thất nghiệp.","Khi thị trường việc làm thu hẹp thì cơ hội có việc làm của người lao động sẽ tăng lên."],a:"C"},
+{q:"Trong mối quan hệ giữa thị trường lao động và thị trường việc làm, khi nền kinh tế phát triển mạnh và có nhiều doanh nghiệp mới thành lập thì xu hướng nào sau đây sẽ diễn ra?",o:["Cầu lao động tăng lên, mở rộng cơ hội việc làm cho người lao động.","Cung lao động biến mất hoàn toàn khỏi thị trường.","Tỉ lệ thất nghiệp tăng cao do có quá nhiều vị trí tuyển dụng.","Tiền lương của người lao động chắc chắn giảm mạnh."],a:"A"},
+{q:"Trong mối quan hệ giữa thị trường lao động và thị trường việc làm, yếu tố nào đóng vai trò là cầu nối trực tiếp giúp cung lao động gặp gỡ cầu lao động?",o:["Các hoạt động kết nối tuyển dụng, giới thiệu việc làm và thoả thuận hợp đồng lao động.","Việc người lao động tự sản xuất sản phẩm để tiêu dùng trong gia đình.","Sự tăng giá liên tục của các mặt hàng tiêu dùng thiết yếu.","Việc cắt giảm toàn bộ các cơ sở đào tạo nghề tại địa phương."],a:"A"},
+{q:"Xu hướng tuyển dụng nổi bật của thị trường lao động Việt Nam hiện nay là",o:["tăng mạnh nhu cầu tuyển dụng lao động qua đào tạo, có kỹ năng công nghệ số và ngoại ngữ.","giảm hoàn toàn nhu cầu nhân lực trong các ngành dịch vụ và logistics.","chỉ tuyển dụng lao động phổ thông không cần qua đào tạo nghề.","không yêu cầu người lao động phải cập nhật kiến thức và kỹ năng mềm."],a:"A"},
+{q:"Khái niệm nào sau đây chỉ những suy nghĩ, sáng kiến có tính khả thi nhằm tạo ra sản phẩm, dịch vụ mới đáp ứng nhu cầu thị trường để thu lợi nhuận?",o:["Đạo đức kinh doanh.","Ý tưởng kinh doanh.","Văn hoá tiêu dùng.","Năng lực lãnh đạo."],a:"B"},
+{q:"Việc xây dựng ý tưởng kinh doanh có vai trò quan trọng vì giúp người kinh doanh",o:["chắc chắn không bao giờ gặp rủi ro hay thua lỗ trên thị trường.","xác định được mục tiêu, đối tượng khách hàng và hướng đi ban đầu cho hoạt động kinh doanh.","không cần phải bỏ vốn đầu tư mà vẫn có thể sản xuất hàng hoá.","miễn trừ hoàn toàn nghĩa vụ nộp thuế cho Nhà nước."],a:"B"},
+{q:"Nguồn gốc nào sau đây giúp hình thành ý tưởng kinh doanh từ lợi thế nội tại của chủ thể?",o:["Đam mê, kiến thức chuyên môn, kỹ năng và kinh nghiệm của bản thân người kinh doanh.","Những tin đồn thất thiệt chưa được kiểm chứng trên mạng xã hội.","Việc sao chép trái phép bí mật kinh doanh của công ty khác.","Sự ép buộc của đối thủ cạnh tranh trên thị trường."],a:"A"},
+{q:"Nguồn gốc nào sau đây giúp hình thành ý tưởng kinh doanh xuất phát từ cơ hội bên ngoài?",o:["Nhu cầu mới phát sinh của thị trường, sự phát triển của khoa học công nghệ và chính sách khuyến khích của Nhà nước.","Sở thích cá nhân và kinh nghiệm làm việc tích luỹ từ trước của chủ doanh nghiệp.","Khả năng huy động vốn nhàn rỗi từ nguồn tiết kiệm của gia đình.","Tay nghề thủ công truyền thống sẵn có của bản thân người khởi nghiệp."],a:"A"},
+{q:"Sự xuất hiện những điều kiện, hoàn cảnh thuận lợi để chủ thể kinh doanh thực hiện được mục tiêu sinh lời của mình được gọi là",o:["cơ hội kinh doanh.","đạo đức kinh doanh.","rủi ro kinh doanh.","lạm phát kinh tế."],a:"A"},
+{q:"Nội dung nào sau đây không thuộc các năng lực cần thiết của người kinh doanh?",o:["Năng lực lãnh đạo.","Năng lực quản lý.","Năng lực chuyên môn.","Năng lực trốn thuế."],a:"D"},
+{q:"Khả năng định hướng chiến lược, truyền cảm hứng và dẫn dắt nhân viên thực hiện mục tiêu chung của doanh nghiệp là biểu hiện của năng lực nào sau đây?",o:["Năng lực lãnh đạo.","Năng lực thể chất.","Năng lực ngoại giao.","Năng lực thẩm mỹ."],a:"A"},
+{q:"Việc chủ doanh nghiệp xây dựng kế hoạch sản xuất, tổ chức nhân sự, kiểm soát tài chính và điều hành công việc hằng ngày thể hiện năng lực nào sau đây?",o:["Năng lực quản lý.","Năng lực nghệ thuật.","Năng lực thể thao.","Năng lực giải trí."],a:"A"},
+{q:"Việc chủ doanh nghiệp thường xuyên nghiên cứu thị trường, tham gia các khoá đào tạo về chuyển đổi số và cập nhật kiến thức pháp luật kinh doanh thể hiện năng lực nào sau đây?",o:["Năng lực học tập, tích luỹ kiến thức và rèn luyện kỹ năng.","Năng lực cạnh tranh không lành mạnh trên thị trường.","Năng lực phô trương thương hiệu không cần chất lượng.","Năng lực làm việc hoàn toàn dựa trên cảm tính cá nhân."],a:"A"},
+{q:"Tập hợp các nguyên tắc, chuẩn mực đạo đức cơ bản được biểu hiện cụ thể trong các lĩnh vực kinh doanh, có tác dụng điều chỉnh, đánh giá, hướng dẫn hành vi của các chủ thể trong kinh doanh là",o:["pháp luật kinh doanh.","kế hoạch kinh doanh.","đạo đức kinh doanh.","cơ hội kinh doanh."],a:"C"},
+{q:"Vai trò nào sau đây của đạo đức kinh doanh giúp doanh nghiệp phát triển bền vững?",o:["Tạo lập uy tín, niềm tin của khách hàng và nâng cao sức cạnh tranh cho doanh nghiệp.","Giúp doanh nghiệp tự ý tăng giá bán mà không cần đảm bảo chất lượng.","Giúp doanh nghiệp giảm bớt quyền lợi và tiền lương của người lao động.","Cho phép doanh nghiệp bỏ qua các quy định về bảo vệ môi trường."],a:"A"},
+{q:"Thực hiện tốt đạo đức kinh doanh mang lại lợi ích trực tiếp nào sau đây cho xã hội?",o:["Tạo ra môi trường kinh doanh lành mạnh, góp phần phát triển kinh tế – xã hội bền vững.","Làm tăng tình trạng hàng giả, hàng nhái lưu thông trên thị trường.","Khiến người tiêu dùng mất niềm tin vào các sản phẩm trong nước.","Làm suy giảm nguồn thu ngân sách của Nhà nước."],a:"A"},
+{q:"Biểu hiện nào sau đây thể hiện tính trung thực trong đạo đức kinh doanh?",o:["Quảng cáo sai sự thật về công dụng sản phẩm để tăng doanh số.","Cung cấp thông tin chính xác về chất lượng, nguồn gốc và giá cả hàng hoá.","Trộn hàng kém chất lượng vào hàng chính hãng để bán giá cao.","Khai man doanh thu nhằm giảm số tiền thuế phải nộp cho Nhà nước."],a:"B"},
+{q:"Hành vi nào sau đây thể hiện trách nhiệm xã hội trong đạo đức kinh doanh?",o:["Xả nước thải chưa qua xử lý trực tiếp ra sông rạch để tiết kiệm chi phí.","Nợ lương, trốn đóng bảo hiểm xã hội của công nhân nhiều tháng liền.","Đầu tư hệ thống xử lý chất thải đạt chuẩn và tham gia hoạt động thiện nguyện tại địa phương.","Sản xuất hàng nhái kiểu dáng của doanh nghiệp khác để bán giá rẻ."],a:"C"},
+{q:"Biểu hiện nào sau đây thể hiện nguyên tắc gắn kết lợi ích của doanh nghiệp với lợi ích của khách hàng và xã hội?",o:["Cố tình nâng giá hàng thiết yếu lên gấp nhiều lần khi xảy ra thiên tai.","Cung cấp sản phẩm an toàn, giá cả hợp lý và bảo hành chu đáo cho khách hàng.","Bán hàng kém chất lượng cho khách hàng ở xa để tránh bị khiếu nại.","Làm giả giấy chứng nhận vệ sinh an toàn thực phẩm để đưa hàng vào siêu thị."],a:"B"},
+{q:"Hành vi nào sau đây thể hiện chuẩn mực tôn trọng con người trong đạo đức kinh doanh?",o:["Bảo đảm môi trường làm việc an toàn, trả lương công bằng và tôn trọng nhân phẩm người lao động.","Ép buộc công nhân tăng ca liên tục quá quy định mà không trả thêm phụ cấp.","Phân biệt đối xử và xúc phạm khách hàng khi họ phản ánh sản phẩm bị lỗi.","Tự ý công khai dữ liệu cá nhân của khách hàng cho bên thứ ba để trục lợi."],a:"A"},
+{q:"Hành vi nào sau đây vi phạm nghiêm trọng đạo đức kinh doanh?",o:["Nộp thuế đầy đủ, đúng hạn và công khai bảng giá sản phẩm tại cửa hàng.","Sản xuất, kinh doanh thực phẩm chứa hoá chất cấm gây hại sức khoẻ người tiêu dùng.","Lắng nghe phản hồi của khách hàng để cải tiến chất lượng hàng hoá.","Bảo mật thông tin giao dịch và bảo hành sản phẩm đúng như cam kết."],a:"B"},
+{q:"Nét đẹp trong tập quán, thói quen tiêu dùng của cộng đồng và cả dân tộc được hình thành và phát triển theo thời gian, thể hiện các giá trị văn hoá của con người trong tiêu dùng là",o:["văn hoá kinh doanh.","văn hoá tiêu dùng.","văn hoá ứng xử.","văn hoá giao tiếp."],a:"B"},
+{q:"Một trong những đặc điểm nổi bật của văn hoá tiêu dùng Việt Nam là",o:["tính kế thừa truyền thống dân tộc kết hợp tiếp thu tinh hoa hiện đại.","chỉ sử dụng duy nhất hàng hoá nhập khẩu từ nước ngoài.","hoàn toàn tách rời với điều kiện thu nhập và lối sống của người dân.","khuyến khích tiêu dùng phô trương, lãng phí tài nguyên."],a:"A"},
+{q:"Một trong những đặc điểm của văn hoá tiêu dùng Việt Nam hiện nay là",o:["ngày càng hướng tới các giá trị xanh, sạch, an toàn và thân thiện với môi trường.","loại bỏ hoàn toàn các sản phẩm thủ công truyền thống của dân tộc.","mua sắm không cần quan tâm đến chất lượng hay nguồn gốc xuất xứ.","chỉ tiêu dùng theo cảm tính mà không cần lập kế hoạch tài chính."],a:"A"},
+{q:"Vì sao tiêu dùng được coi là động lực thúc đẩy sự phát triển của sản xuất và nền kinh tế?",o:["Tiêu dùng tạo ra nhu cầu, định hướng và kích thích mở rộng quy mô sản xuất hàng hoá.","Tiêu dùng giúp triệt tiêu hoàn toàn tình trạng cạnh tranh giữa các doanh nghiệp.","Tiêu dùng trực tiếp làm giảm chi phí sản xuất và hạ giá thành sản phẩm.","Tiêu dùng thay thế hoàn toàn vai trò điều tiết của Nhà nước trong nền kinh tế."],a:"A"},
+{q:"Hoạt động tiêu dùng tác động tích cực đến tăng trưởng kinh tế thông qua việc",o:["làm giảm số lượng doanh nghiệp tham gia cung ứng hàng hoá.","tạo đầu ra cho hàng hoá, thúc đẩy lưu thông và tái sản xuất mở rộng.","khiến giá cả mọi mặt hàng giảm xuống bằng không.","hạn chế sự đổi mới sáng tạo về mẫu mã sản phẩm."],a:"B"},
+{q:"Tiêu dùng có văn hoá, hướng tới sản phẩm chất lượng và thân thiện môi trường sẽ tác động như thế nào đến các doanh nghiệp sản xuất?",o:["Tạo động lực buộc doanh nghiệp phải đổi mới công nghệ, nâng cao chất lượng và sản xuất xanh.","Khiến các doanh nghiệp ngừng đầu tư nghiên cứu sản phẩm mới.","Làm doanh nghiệp giảm trách nhiệm đối với quyền lợi người tiêu dùng.","Khuyến khích doanh nghiệp sản xuất hàng giá rẻ nhưng kém an toàn."],a:"A"},
+{q:"Biện pháp nào sau đây góp phần xây dựng văn hoá tiêu dùng văn minh đối với mỗi công dân?",o:["Lập kế hoạch chi tiêu hợp lý, ưu tiên dùng hàng Việt chất lượng và hạn chế rác thải nhựa.","Vay tiền mua sắm đồ hiệu đắt tiền để thể hiện đẳng cấp trước bạn bè.","Thường xuyên mua hàng giảm giá không rõ nguồn gốc trên mạng xã hội.","Sử dụng tối đa túi ni-lông và đồ nhựa dùng một lần vì sự tiện lợi."],a:"A"},
+{q:"Hành vi nào sau đây thể hiện thói quen tiêu dùng thiếu văn hoá cần khắc phục?",o:["Chọn mua nông sản sạch có tem truy xuất nguồn gốc và bảo quản thức ăn tránh lãng phí.","Tắt các thiết bị điện khi không sử dụng để tiết kiệm năng lượng cho gia đình.","Gọi thức ăn quá nhiều khi đi ăn tiệc rồi bỏ thừa lãng phí.","Tìm hiểu kỹ thông số sản phẩm và so sánh giá trước khi quyết định mua sắm."],a:"C"}
+];
+
+const PART2 = [
+{p:"Cửa hàng nông sản sạch M tại Đồng Nai luôn niêm yết giá công khai, ghi rõ ngày thu hoạch và nguồn gốc sản phẩm từ các nhà vườn địa phương. Có lần do vận chuyển gặp mưa lớn làm một lô rau bị dập nát, chủ cửa hàng kiên quyết tiêu huỷ toàn bộ thay vì trộn lẫn bán cho khách. Nhờ uy tín đó, cửa hàng rất đông khách; nhiều người mua còn chủ động mang theo túi vải cá nhân khi đi mua sắm để giảm rác thải nhựa. Tuy nhiên, một vài người dân xung quanh vẫn thích mua thực phẩm không rõ nguồn gốc bán tràn lan ngoài vỉa hè vì giá rẻ hơn.",
+ s:[
+  {t:"Cửa hàng M niêm yết giá rõ ràng, minh bạch nguồn gốc nông sản là thể hiện chuẩn mực trung thực và trách nhiệm trong đạo đức kinh doanh.",d:true},
+  {t:"Việc chủ cửa hàng kiên quyết tiêu huỷ lô rau bị hỏng tuy làm giảm lợi nhuận trước mắt nhưng giúp xây dựng niềm tin và giữ chân khách hàng bền vững.",d:true},
+  {t:"Người tiêu dùng mang theo túi vải đi mua sắm và ưu tiên nông sản sạch địa phương là biện pháp thiết thực góp phần xây dựng văn hoá tiêu dùng xanh, văn minh.",d:true},
+  {t:"Việc một vài người dân ham rẻ nên mua thực phẩm không rõ nguồn gốc ngoài vỉa hè là hành vi tiêu dùng thông minh, đáng khuyến khích.",d:false}
+ ]},
+{p:"Công ty may mặc X tại Khu công nghiệp Nhơn Trạch (Đồng Nai) luôn đảm bảo môi trường làm việc thoáng mát, trả lương đúng hạn và đóng đầy đủ bảo hiểm xã hội cho công nhân. Các sản phẩm của công ty đạt chuẩn chất lượng, mẫu mã đẹp và được nhiều bạn trẻ địa phương lựa chọn nhằm hưởng ứng cuộc vận động \"Người Việt Nam ưu tiên dùng hàng Việt Nam\". Tuy nhiên, bên cạnh đó vẫn có một số bạn học sinh như bạn N thường xuyên đặt mua quần áo giảm giá theo trào lưu trên mạng xã hội dù không có nhu cầu sử dụng, gây lãng phí tiền bạc.",
+ s:[
+  {t:"Công ty X trả lương đúng hạn, đóng đủ bảo hiểm và chăm lo môi trường làm việc cho công nhân là thể hiện chuẩn mực tôn trọng con người và trách nhiệm trong đạo đức kinh doanh.",d:true},
+  {t:"Việc thực hiện tốt đạo đức kinh doanh như công ty X sẽ khiến công ty giảm năng suất lao động và mất uy tín trước các đối tác.",d:false},
+  {t:"Việc người tiêu dùng trẻ lựa chọn hàng may mặc nội địa chất lượng tốt góp phần thực hiện hiệu quả biện pháp xây dựng văn hoá tiêu dùng Việt Nam.",d:true},
+  {t:"Hành vi mua sắm quần áo theo trào lưu nhưng không sử dụng của bạn N là biểu hiện tiêu dùng thiếu hợp lý, cần tự điều chỉnh để trở thành người tiêu dùng có văn hoá.",d:true}
+ ]},
+{p:"Khi mua máy lạnh mới cho gia đình, ông B đến cửa hàng điện máy H tại khu vực Long Thành (Đồng Nai). Nhân viên cửa hàng đã tư vấn trung thực loại máy có công suất phù hợp với diện tích phòng, bán đúng hàng chính hãng có tem nhãn năng lượng và thực hiện đầy đủ chế độ bảo hành. Gia đình ông B ưu tiên chọn dòng máy tiết kiệm điện, thân thiện với môi trường. Tuy nhiên, đối với chiếc quạt điện cũ bị hỏng ở nhà, ông B lại mang thẳng ra bãi rác sinh hoạt công cộng vứt bỏ thay vì chuyển đến điểm thu gom rác thải điện tử.",
+ s:[
+  {t:"Cửa hàng điện máy H tư vấn đúng công suất, bán hàng chính hãng và bảo hành đúng cam kết là thể hiện chuẩn mực chữ tín và trung thực trong đạo đức kinh doanh.",d:true},
+  {t:"Cách kinh doanh trung thực của cửa hàng H không chỉ bảo vệ quyền lợi khách hàng mà còn góp phần xây dựng môi trường thương mại văn minh tại địa phương.",d:true},
+  {t:"Việc gia đình ông B ưu tiên chọn mua thiết bị điện tiết kiệm năng lượng, thân thiện môi trường là biểu hiện của biện pháp xây dựng văn hoá tiêu dùng bền vững.",d:true},
+  {t:"Hành vi vứt bỏ thiết bị điện tử cũ hỏng trực tiếp ra bãi rác sinh hoạt công cộng của ông B là cách làm phù hợp với văn hoá tiêu dùng hiện đại.",d:false}
+ ]}
+];
+
+const picked1 = {}, rev1 = {}, picked2 = {}, rev2 = {};
+
+function paint1(n) {
+  const item = PART1[n - 1];
+  const card = document.getElementById("q" + n);
+  const p = picked1[n], r = rev1[n];
+  card.querySelectorAll("li").forEach(li => {
+    const L = li.dataset.letter;
+    li.classList.remove("correct", "wrong");
+    if (r && L === item.a) li.classList.add("correct");
+    if (p && L === p) li.classList.add(p === item.a ? "correct" : "wrong");
+  });
+  let msg = "";
+  if (p) msg = p === item.a ? "✔ Chính xác!" : "✘ Chưa đúng. Hãy thử lại hoặc bấm “Xem đáp án”.";
+  if (r) msg += (msg ? " " : "") + "Đáp án đúng: " + item.a + ".";
+  const line = document.getElementById("ans" + n);
+  line.textContent = msg;
+  line.classList.toggle("hidden", !msg);
+  line.style.color = (p && p !== item.a) ? "var(--bad)" : "var(--ok)";
+  card.querySelector("button.ans-btn").textContent = r ? "Ẩn đáp án" : "Xem đáp án";
+}
+
+function paint2(qi) {
+  const item = PART2[qi - 1];
+  const card = document.getElementById("pt" + qi);
+  const picks = picked2[qi] || {};
+  card.querySelectorAll(".stmt").forEach(el => {
+    const si = +el.dataset.s;
+    const st = item.s[si];
+    const p = picks[si];
+    el.querySelectorAll("button.ch").forEach(b => {
+      b.classList.toggle("sel", p !== undefined && (b.dataset.v === "1") === p);
+    });
+    let txt = "";
+    if (p !== undefined) txt = p === st.d ? "✔ Chính xác!" : "✘ Chưa đúng";
+    if (rev2[qi]) txt += (txt ? " · " : "") + "Đáp án: " + (st.d ? "Đúng" : "Sai");
+    const res = el.querySelector(".res");
+    res.textContent = txt;
+    res.style.color = (p !== undefined && p !== st.d) ? "var(--bad)" : "var(--ok)";
+  });
+  card.querySelector("button.ans-btn").textContent = rev2[qi] ? "Ẩn đáp án" : "Xem đáp án";
+}
+
+function renderPart1() {
+  let html = "";
+  PART1.forEach((item, idx) => {
+    const n = idx + 1;
+    html += '<div class="card" id="q' + n + '">';
+    html += '<p class="qtitle">Câu ' + n + '. ' + item.q + '</p>';
+    html += '<ul class="opts">';
+    item.o.forEach((opt, i) => {
+      html += '<li class="opt" data-letter="' + LETTERS[i] + '"><span class="L">' + LETTERS[i] + '.</span>' + opt + '</li>';
+    });
+    html += '</ul>';
+    html += '<button class="ans-btn" data-q="' + n + '">Xem đáp án</button>';
+    html += '<div class="ans-line hidden" id="ans' + n + '"></div>';
+    html += '</div>';
+  });
+  document.getElementById("part1").innerHTML = html;
+}
+
+function renderPart2() {
+  const letters = ["a", "b", "c", "d"];
+  let html = "";
+  PART2.forEach((item, idx) => {
+    const n = idx + 1;
+    html += '<div class="card" id="pt' + n + '">';
+    html += '<p class="qtitle">Câu ' + n + '. Đọc thông tin sau:</p>';
+    html += '<div class="passage">' + item.p + '</div>';
+    item.s.forEach((st, i) => {
+      html += '<div class="stmt" data-s="' + i + '">' +
+        '<span class="lab">' + letters[i] + ')</span>' +
+        '<span class="txt">' + st.t + '</span>' +
+        '<span class="choices"><button class="ch" data-v="1">Đúng</button><button class="ch" data-v="0">Sai</button></span>' +
+        '<span class="res"></span></div>';
+    });
+    html += '<button class="ans-btn" data-pt="' + n + '">Xem đáp án</button>';
+    html += '</div>';
+  });
+  document.getElementById("part2").innerHTML = html;
+}
+
+function setAll(show) {
+  PART1.forEach((_, i) => { rev1[i + 1] = show; paint1(i + 1); });
+  PART2.forEach((_, i) => { rev2[i + 1] = show; paint2(i + 1); });
+  document.querySelectorAll("[data-target]").forEach(b => {
+    document.getElementById(b.dataset.target).classList.toggle("hidden", !show);
+    b.textContent = show ? "Ẩn gợi ý" : "Xem gợi ý trả lời";
+  });
+}
+
+document.getElementById("part1").addEventListener("click", e => {
+  const li = e.target.closest("li[data-letter]");
+  if (li) { const n = +li.closest(".card").id.slice(1); picked1[n] = li.dataset.letter; paint1(n); return; }
+  const b = e.target.closest("button.ans-btn[data-q]");
+  if (b) { const n = +b.dataset.q; rev1[n] = !rev1[n]; paint1(n); }
+});
+
+document.getElementById("part2").addEventListener("click", e => {
+  const ch = e.target.closest("button.ch");
+  if (ch) {
+    const qi = +ch.closest(".card").id.slice(2);
+    const si = +ch.closest(".stmt").dataset.s;
+    (picked2[qi] = picked2[qi] || {})[si] = ch.dataset.v === "1";
+    paint2(qi);
+    return;
+  }
+  const b = e.target.closest("button.ans-btn[data-pt]");
+  if (b) { const qi = +b.dataset.pt; rev2[qi] = !rev2[qi]; paint2(qi); }
+});
+
+document.querySelectorAll("[data-target]").forEach(b => {
+  b.addEventListener("click", () => {
+    const box = document.getElementById(b.dataset.target);
+    const show = box.classList.contains("hidden");
+    box.classList.toggle("hidden", !show);
+    b.textContent = show ? "Ẩn gợi ý" : "Xem gợi ý trả lời";
+  });
+});
+
+document.getElementById("showAll").addEventListener("click", () => setAll(true));
+document.getElementById("hideAll").addEventListener("click", () => setAll(false));
+
+document.getElementById("toggleTheme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+renderPart1();
+renderPart2();
+</script>
+</body>
+</html>
